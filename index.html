@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Volymverkstan – volym, area och enhetsbyten</title>
+  <meta name="description" content="Bygg rätblock av kuber, flytta kommat mellan liter, dl och cm³, häll koner i cylindrar, skala upp kuber och gör överslag. Volym och area för åk 7–9.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#34489a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Volymverkstan</h1>
+      <p class="lead">Hur mycket ryms i ett akvarium, en burk eller en snögubbe? Bygg, häll, skala upp – och räkna.</p>
+      <div class="stations">
+        <button class="station" data-go="kb" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6l14 7-14 7-14-7z" fill="#cfd6f5"/><path d="M6 13l14 7v14L6 27z" fill="#8d9ae0"/><path d="M34 13l-14 7v14l14-7z" fill="#5d6cc4"/></svg><b>Kubbygget</b><small>rätblock: basyta · höjd</small><i id="star-kb"></i></button>
+        <button class="station" data-go="et" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34h8v-8h8v-8h8v-8h8" fill="none" stroke="#34489a" stroke-width="3"/><circle cx="24" cy="26" r="3" fill="#e07b2a"/></svg><b>Enhetstrappan</b><small>m³, liter, dl, ml och cm³</small><i id="star-et"></i></button>
+        <button class="station" data-go="bh" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="31" rx="11" ry="4" fill="#f4b27c"/><path d="M9 9v22h22V9" fill="#8d9ae0" opacity=".7"/><ellipse cx="20" cy="9" rx="11" ry="4" fill="#cfd6f5" stroke="#34489a" stroke-width="1.5"/></svg><b>Basyta × höjd</b><small>prisma och cylinder</small><i id="star-bh"></i></button>
+        <button class="station" data-go="kk" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34L12 8l7 26z" fill="#f4b27c"/><circle cx="29" cy="24" r="9" fill="#8d9ae0"/></svg><b>Kon och klot</b><small>häll och jämför med cylindern</small><i id="star-kk"></i></button>
+        <button class="station" data-go="sk" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="26" width="7" height="7" fill="#f4b27c"/><rect x="16" y="12" width="21" height="21" fill="#8d9ae0"/><path d="M16 19h21M16 26h21M23 12v21M30 12v21" stroke="#fff" stroke-width="1.2"/></svg><b>Skala</b><small>längd ×k, area ×k², volym ×k³</small><i id="star-sk"></i></button>
+        <button class="station" data-go="up" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 28h32" stroke="#34489a" stroke-width="3"/><path d="M8 24v8M16 24v8M24 24v8M32 24v8" stroke="#34489a" stroke-width="2"/><path d="M21 8l-5 9h10z" fill="#e07b2a"/></svg><b>Uppskatta</b><small>överslag och rimlighet</small><i id="star-up"></i></button>
+        <button class="station" data-go="quiz" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="4" width="26" height="32" rx="4" fill="#fff" stroke="#34489a" stroke-width="2"/><path d="M12 14l3 3 5-6M12 26l3 3 5-6" stroke="#1f8a6f" stroke-width="2.5" fill="none"/><path d="M23 15h6M23 27h6" stroke="#34489a" stroke-width="2"/></svg><b>Quiz</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row"><button class="secondary" type="button" data-go="info">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- The stations: app.js fills each with the same skeleton (model, task, controls, feedback, result) -->
+    <section class="screen st" id="kb" data-title="Kubbygget" hidden></section>
+    <section class="screen st" id="et" data-title="Enhetstrappan" hidden></section>
+    <section class="screen st" id="bh" data-title="Basyta × höjd" hidden></section>
+    <section class="screen st" id="kk" data-title="Kon och klot" hidden></section>
+    <section class="screen st" id="sk" data-title="Skala" hidden></section>
+    <section class="screen st" id="up" data-title="Uppskatta" hidden></section>
+    <section class="screen st nostage" id="quiz" data-title="Quiz" hidden></section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Vad appen tränar (Lgr22, matematik åk 7–9)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.3.2</b> Metoder för beräkning av area, omkrets och volym hos geometriska objekt, samt enhetsbyten i samband med detta. <em>Rätblock, prisma, cylinder, kon och klot; begränsningsarea; m³, dm³ = liter, dl, cl, ml = cm³ och areaenheter (Kubbygget, Enhetstrappan, Basyta × höjd, Kon och klot).</em></li>
+          <li><b>MA.7-9.3.4</b> Skala vid förminskning och förstoring av två- och tredimensionella objekt. <em>Längd ×k, area ×k², volym ×k³; modeller och ritningar i skala (Skala).</em></li>
+          <li><b>MA.7-9.1.6</b> Rimlighetsbedömning vid uppskattningar och beräkningar. <em>Överslag med avrundade mått och π ≈ 3, och att upptäcka enhetsfel (Uppskatta, quizet).</em></li>
+        </ul>
+        <h3>I en lektion</h3>
+        <ol>
+          <li>Börja gemensamt i Kon och klot: låt klassen gissa hur många koner som fyller cylindern innan ni häller.</li>
+          <li>Eleverna arbetar två och två med Kubbygget, Enhetstrappan och Basyta × höjd – en omgång tar 4–6 minuter.</li>
+          <li>Avsluta med Uppskatta eller quizet och prata om vilka svar som var rimliga – och varför.</li>
+        </ol>
+        <p class="fine">Fyra stationer börjar med en gissning som modellen sedan visar – bra att göra gemensamt på tavlan. Varje station har ett löst exempel att öppna, och den är klar efter 4 rätt i rad på första försöket. Resultatet slutar med en fråga att prata om i klassen.</p>
+        <p class="fine">Varje station börjar med en modell att utforska. Uppgifterna slumpas varje omgång. Efter ett fel visas varför, efter två fel hela lösningen, och en uppgift man missat kommer tillbaka i ny form senare i omgången. Stjärnor sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
